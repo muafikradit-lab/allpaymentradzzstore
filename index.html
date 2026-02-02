@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naruto Payment - Raditya Akhsanul</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Rubik:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            background: #000;
+        }
+
+        /* Background Anime Naruto 3D */
+        .anime-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .naruto-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            perspective: 1000px;
+        }
+
+        .naruto-character {
+            position: absolute;
+            width: 300px;
+            height: 400px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            filter: drop-shadow(0 0 20px rgba(255, 165, 0, 0.7));
+            animation: float3d 20s infinite ease-in-out;
+        }
+
+        .naruto1 {
+            background-image: url('https://i.imgur.com/BL0eA6n.png');
+            top: 15%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .naruto2 {
+            background-image: url('https://i.imgur.com/IXw1Ueg.png');
+            top: 60%;
+            right: 15%;
+            animation-delay: -5s;
+            width: 250px;
+            height: 350px;
+        }
+
+        .rasengan {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(0,150,255,0.8) 0%, rgba(0,50,150,0.4) 70%, transparent 100%);
+            border-radius: 50%;
+            filter: blur(10px);
+            animation: rotate 8s infinite linear, pulse 2s infinite alternate;
+            top: 30%;
+            right: 20%;
+        }
+
+        .shuriken {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background-image: url('https://i.imgur.com/8x3rKqM.png');
+            background-size: contain;
+            animation: spin 4s infinite linear, moveShuriken 15s infinite linear;
+        }
+
+        .shuriken1 {
+            top: 20%;
+            left: 20%;
+            animation-delay: 0s;
+        }
+
+        .shuriken2 {
+            top: 70%;
+            right: 25%;
+            animation-delay: -3s;
+        }
+
+        .shuriken3 {
+            top: 40%;
+            left: 40%;
+            animation-delay: -6s;
+        }
+
+        .konoha-leaf {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-image: url('https://i.imgur.com/RvVQ8Zc.png');
+            background-size: contain;
+            opacity: 0.7;
+            animation: floatLeaf 25s infinite linear;
+        }
+
+        .leaf1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .leaf2 { top: 20%; right: 10%; animation-delay: -5s; }
+        .leaf3 { top: 80%; left: 15%; animation-delay: -10s; }
+        .leaf4 { top: 60%; right: 5%; animation-delay: -15s; }
+        .leaf5 { top: 30%; left: 30%; animation-delay: -20s; }
+
+        /* Animations */
+        @keyframes float3d {
+            0%, 100% { transform: translateY(0) rotateX(5deg) rotateY(5deg); }
+            25% { transform: translateY(-20px) rotateX(-5deg) rotateY(10deg); }
+            50% { transform: translateY(-10px) rotateX(10deg) rotateY(-5deg); }
+            75% { transform: translateY(-15px) rotateX(-5deg) rotateY(-10deg); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 20px 5px rgba(0, 150, 255, 0.5); }
+            100% { box-shadow: 0 0 40px 15px rgba(0, 150, 255, 0.8); }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes moveShuriken {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, 50px) rotate(90deg); }
+            50% { transform: translate(50px, 100px) rotate(180deg); }
+            75% { transform: translate(-50px, 50px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        @keyframes floatLeaf {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 0.7; }
+            25% { transform: translate(100px, 150px) rotate(90deg) scale(0.8); opacity: 0.5; }
+            50% { transform: translate(200px, 50px) rotate(180deg) scale(1.2); opacity: 0.9; }
+            75% { transform: translate(100px, -50px) rotate(270deg) scale(0.9); opacity: 0.6; }
+            100% { transform: translate(0, 0) rotate(360deg) scale(1); opacity: 0.7; }
+        }
+
+        /* Overlay gelap untuk background */
+        .dark-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: -1;
+        }
+
+        /* Container utama */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 165, 0, 0.3);
+            box-shadow: 0 10px 30px rgba(255, 165, 0, 0.2);
+        }
+
+        .header h1 {
+            font-family: 'Rubik', sans-serif;
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            font-weight: 900;
+            background: linear-gradient(to right, #FF8C00, #FFD700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255, 140, 0, 0.5);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header .subtitle {
+            color: #FFD700;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Container pembayaran */
+        .payment-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        /* Kartu pembayaran */
+        .payment-card {
+            background: rgba(20, 20, 30, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: 2px solid rgba(255, 165, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .payment-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 140, 0, 0.3);
+            border-color: rgba(255, 165, 0, 0.6);
+        }
+
+        /* Header kartu */
+        .payment-header {
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(255,140,0,0.2) 0%, rgba(255,215,0,0.1) 100%);
+            z-index: 0;
+        }
+
+        .dana-header {
+            background: linear-gradient(90deg, rgba(0, 100, 200, 0.7) 0%, rgba(0, 163, 224, 0.7) 100%);
+        }
+
+        .gopay-header {
+            background: linear-gradient(90deg, rgba(0, 120, 30, 0.7) 0%, rgba(0, 170, 19, 0.7) 100%);
+        }
+
+        .payment-icon {
+            font-size: 2.8rem;
+            width: 70px;
+            height: 70px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .payment-title {
+            z-index: 1;
+        }
+
+        .payment-title h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .payment-title p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Body kartu */
+        .payment-body {
+            padding: 30px;
+        }
+
+        /* QR Code section */
+        .qr-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .qr-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #FFD700;
+            font-weight: 600;
+        }
+
+        .qr-container {
+            display: inline-block;
+            padding: 15px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .qr-container:hover {
+            transform: scale(1.05);
+        }
+
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* Info pembayaran */
+        .payment-info {
+            margin-bottom: 25px;
+        }
+
+        .info-item {
+            margin-bottom: 20px;
+        }
+
+        .info-label {
+            font-size: 0.95rem;
+            color: #aaa;
+            margin-bottom: 8px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-value {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 165, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .copy-btn {
+            background: linear-gradient(to right, #FF8C00, #FFD700);
+            border: none;
+            color: #000;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .copy-btn:hover {
+            background: linear-gradient(to right, #FFD700, #FF8C00);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 165, 0, 0.2);
+        }
+
+        .footer p {
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        .footer .highlight {
+            color: #FFD700;
+            font-weight: 600;
+        }
+
+        /* Notifikasi */
+        .notification {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: linear-gradient(to right, #4CAF50, #2E7D32);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateX(100px);
+            transition: opacity 0.4s, transform 0.4s;
+            z-index: 1000;
+            font-weight: 600;
+            border-left: 5px solid #FFD700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Responsif */
+        @media (max-width: 992px) {
+            .payment-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .payment-card {
+                width: 100%;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .naruto-character {
+                width: 200px;
+                height: 300px;
+            }
+            
+            .naruto2 {
+                width: 180px;
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .payment-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .qr-code {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .notification {
+                left: 20px;
+                right: 20px;
+                top: 20px;
+            }
+            
+            .naruto-character {
+                display: none;
+            }
+            
+            .rasengan, .shuriken {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Anime Naruto 3D -->
+    <div class="anime-background">
+        <div class="naruto-container">
+            <div class="naruto-character naruto1"></div>
+            <div class="naruto-character naruto2"></div>
+            <div class="rasengan"></div>
+            <div class="shuriken shuriken1"></div>
+            <div class="shuriken shuriken2"></div>
+            <div class="shuriken shuriken3"></div>
+            <div class="konoha-leaf leaf1"></div>
+            <div class="konoha-leaf leaf2"></div>
+            <div class="konoha-leaf leaf3"></div>
+            <div class="konoha-leaf leaf4"></div>
+            <div class="konoha-leaf leaf5"></div>
+        </div>
+        <div class="dark-overlay"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1><i class="fas fa-bolt"></i> NARUTO PAYMENT</h1>
+            <p>Lakukan pembayaran dengan cepat dan aman seperti ninja! Pilih metode pembayaran di bawah ini.</p>
+            <p class="subtitle">Dattebayo! 🍥</p>
+        </div>
+
+        <!-- Container Pembayaran -->
+        <div class="payment-container">
+            <!-- Kartu Dana -->
+            <div class="payment-card">
+                <div class="payment-header dana-header">
+                    <div class="payment-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="payment-title">
+                        <h2>DANA</h2>
+                        <p>Dompet Digital Indonesia</p>
+                    </div>
+                </div>
+                <div class="payment-body">
+                    <!-- QR Code Dana -->
+                    <div class="qr-section">
+                        <div class="qr-title">
+                            <i class="fas fa-qrcode"></i> Scan QR Code DANA
+                        </div>
+                        <div class="qr-container">
+                            <img src="https://l.top4top.io/p_36649oeb81.jpg" alt="QR Code DANA" class="qr-code">
+                        </div>
+                    </div>
+
+                    <!-- Info Dana -->
+                    <div class="payment-info">
+                        <div class="info-item">
+                            <div class="info-label">
+                                <i class="fas fa-mobile-alt"></i> Nomor DANA
+                            </div>
+                            <div class="info-value">
+                                <span id="dana-number">088216179137</span>
+                                <button class="copy-btn" data-number="088216179137">
+                                    <i class="fas fa-copy"></i> Salin
+                                </button>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">
+                                <i class="fas fa-user"></i> Atas Nama
+                            </div>
+                            <div class="info-value">
+                                <span>Raditya Akhsanul</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Gopay -->
+            <div class="payment-card">
+                <div class="payment-header gopay-header">
+                    <div class="payment-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <div class="payment-title">
+                        <h2>GOPAY</h2>
+                        <p>Dompet Digital Gojek</p>
+                    </div>
+                </div>
+                <div class="payment-body">
+                    <!-- QR Code Gopay -->
+                    <div class="qr-section">
+                        <div class="qr-title">
+                            <i class="fas fa-qrcode"></i> Scan QR Code GOPAY
+                        </div>
+                        <div class="qr-container">
+                            <img src="https://h.top4top.io/p_3664wmw701.jpg" alt="QR Code GOPAY" class="qr-code">
+                        </div>
+                    </div>
+
+                    <!-- Info Gopay -->
+                    <div class="payment-info">
+                        <div class="info-item">
+                            <div class="info-label">
+                                <i class="fas fa-mobile-alt"></i> Nomor GOPAY
+                            </div>
+                            <div class="info-value">
+                                <span id="gopay-number">0882003850763</span>
+                                <button class="copy-btn" data-number="0882003850763">
+                                    <i class="fas fa-copy"></i> Salin
+                                </button>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">
+                                <i class="fas fa-user"></i> Atas Nama
+                            </div>
+                            <div class="info-value">
+                                <span>RadzzStore</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p><span class="highlight">Believe it!</span> • Pastikan data pembayaran sesuai sebelum melakukan transaksi • © 2023 Raditya Akhsanul</p>
+        </div>
+    </div>
+
+    <!-- Notifikasi -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i> Nomor berhasil disalin ke clipboard!
+    </div>
+
+    <script>
+        d
